@@ -84,6 +84,20 @@ bindkey '^[[F' end-of-line           # End
 bindkey '^[[3~' delete-char          # Delete
 bindkey '^[[Z' reverse-menu-complete # Shift-Tab: previous completion
 
+# Terminal modes
+#
+# Full-screen programs (tmux, vim, Claude Code...) turn on mouse reporting and
+# extended keyboard codes, and turn them off on exit. If an SSH connection drops
+# first, they stay on: mouse movement types junk like `35;106;16M` at the local
+# prompt and Ctrl-C prints `;5;99~`. Turn them off before every prompt.
+autoload -Uz add-zsh-hook
+_reset_terminal_modes() {
+  [[ -t 1 ]] || return 0
+  printf '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1006l' # mouse, focus events
+  printf '\e[>4;0m\e[=0u' # extended keys (modifyOtherKeys, kitty protocol)
+}
+add-zsh-hook precmd _reset_terminal_modes
+
 # Tools
 #
 # Each one is skipped if it isn't installed, so the same file works on macOS
