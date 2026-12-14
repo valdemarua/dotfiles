@@ -106,7 +106,6 @@ brew 'graphviz'
 brew 'coreutils'
 
 brew 'redis', restart_service: false
-brew 'memcached', restart_service: false
 
 #
 # Databases
