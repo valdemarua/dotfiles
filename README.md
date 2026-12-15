@@ -38,6 +38,7 @@ cd ~/dotfiles && stow \
   mise \
   nvim \
   pry \
+  rex \
   ssh \
   tmux \
   vim \
