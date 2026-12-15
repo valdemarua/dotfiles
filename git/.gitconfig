@@ -32,7 +32,7 @@
   lo = tformat:%C(yellow)%h%C(reset) %C(green)%ad%C(reset)%C(auto)%d%C(reset) %s
 
 [interactive]
-  diffFilter = dilta --color-only
+  diffFilter = delta --color-only
 
 [delta]
   navigate = true # use n and N to move between diff sections
