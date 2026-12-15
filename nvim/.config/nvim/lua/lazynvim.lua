@@ -272,12 +272,18 @@ require("lazy").setup({
         main = "smart-splits-backend-ghostty",
         opts = {},
       },
+      {
+        "rawnly/smart-splits-backend-rex",
+        main = "smart-splits-backend-rex",
+        opts = {},
+      },
     },
     opts = {
       mux = {
         -- tmux is the innermost multiplexer when it runs inside a terminal split.
         backend = {
           "smart-splits-backend-tmux",
+          "smart-splits-backend-rex",
           "smart-splits-backend-wezterm",
           "smart-splits-backend-ghostty",
         },
